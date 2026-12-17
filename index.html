@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LifeLink – Blood Donor Network</title>
+<meta name="description" content="LifeLink connects blood donors with people in urgent need. Register as a donor, find a match by blood group, and learn who can give to whom.">
+<style>
+  :root{
+    --red:#c8102e; --red-dark:#9b0c23; --red-soft:#fdecef;
+    --ink:#1f2430; --muted:#5b6475; --bg:#ffffff; --card:#ffffff; --line:#e7e9ee; --soft:#f7f8fa;
+    --ok:#1b8a5a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--red);text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink)}
+  .logo svg{width:28px;height:28px}
+  nav ul{display:flex;gap:22px;list-style:none;font-size:15px}
+  nav ul a{color:var(--muted);font-weight:500}
+  nav ul a:hover{color:var(--red)}
+  .btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-size:16px;font-weight:600;cursor:pointer;transition:.15s}
+  .btn:hover{background:var(--red-dark)}
+  .btn.ghost{background:#fff;color:var(--red);border:1.5px solid var(--red)}
+  .btn.ghost:hover{background:var(--red-soft)}
+  .hero{background:linear-gradient(180deg,var(--red-soft),#fff);padding:72px 0 56px}
+  .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+  .tag{display:inline-block;background:#fff;border:1px solid #f3c4cc;color:var(--red);border-radius:99px;padding:4px 14px;font-size:13px;font-weight:600;margin-bottom:16px}
+  h1{font-size:clamp(34px,5vw,54px);line-height:1.1;letter-spacing:-.02em;margin-bottom:16px}
+  h1 span{color:var(--red)}
+  .hero p{font-size:18px;color:var(--muted);max-width:520px;margin-bottom:26px}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .drop{display:flex;justify-content:center}
+  .drop svg{width:min(280px,70%);filter:drop-shadow(0 18px 30px rgba(200,16,46,.25))}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-28px;position:relative}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.05)}
+  .stat b{display:block;font-size:30px;color:var(--red)}
+  .stat small{color:var(--muted)}
+  section{padding:72px 0}
+  section.alt{background:var(--soft)}
+  h2{font-size:32px;letter-spacing:-.01em;margin-bottom:8px}
+  .lead{color:var(--muted);margin-bottom:36px;max-width:620px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .card .num{width:38px;height:38px;border-radius:50%;background:var(--red-soft);color:var(--red);font-weight:800;display:grid;place-items:center;margin-bottom:12px}
+  .card h3{margin-bottom:6px;font-size:18px}
+  .card p{color:var(--muted);font-size:15px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:var(--red-soft);color:var(--red-dark)}
+  tr:last-child td{border-bottom:0}
+  .pill{display:inline-block;background:var(--red-soft);color:var(--red-dark);border-radius:6px;padding:1px 8px;margin:1px 2px;font-weight:600;font-size:13px}
+  form{display:grid;gap:14px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
+  input,select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fff}
+  input:focus,select:focus{outline:2px solid var(--red);border-color:var(--red)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  .msg{font-size:14px;margin-top:6px}
+  .msg.ok{color:var(--ok)}
+  .donor{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:10px}
+  .bg{width:48px;height:48px;border-radius:12px;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center;flex:none}
+  .donor small{color:var(--muted);display:block}
+  .donor a.call{margin-left:auto;font-weight:600;font-size:14px;border:1.5px solid var(--red);border-radius:8px;padding:6px 12px}
+  .empty{color:var(--muted);padding:20px;border:1.5px dashed var(--line);border-radius:12px;text-align:center}
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600}
+  details p{color:var(--muted);margin-top:8px;font-size:15px}
+  .note{font-size:13px;color:var(--muted);margin-top:10px}
+  footer{background:#161a22;color:#b9bfcc;padding:36px 0;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer b{color:#fff}
+  @media(max-width:820px){
+    .hero .wrap,.two,.grid3,.row{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr}
+    nav ul{display:none}
+    .drop{order:-1}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#top" aria-label="LifeLink home">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C32 4 12 26 12 40a20 20 0 0 0 40 0C52 26 32 4 32 4z" fill="#c8102e"/><path d="M32 24v22M21 35h22" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+        LifeLink
+      </a>
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#compat">Compatibility</a></li>
+        <li><a href="#donate">Become a donor</a></li>
+        <li><a href="#find">Find a donor</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a class="btn" href="#donate">Donate blood</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="tag">Every drop connects a life</span>
+        <h1>Find a blood donor <span>fast</span>.<br>Be someone's hero.</h1>
+        <p>LifeLink brings donors and patients together. Register in under a minute, or search for a donor by blood group and city when every minute counts.</p>
+        <div class="cta">
+          <a class="btn" href="#donate">Register as donor</a>
+          <a class="btn ghost" href="#find">I need blood</a>
+        </div>
+      </div>
+      <div class="drop">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C32 4 12 26 12 40a20 20 0 0 0 40 0C52 26 32 4 32 4z" fill="#c8102e"/><path d="M20 38c0 6 4 11 10 12" stroke="#ffffff55" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M32 24v22M21 35h22" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap stats">
+    <div class="stat"><b>1 donation</b><small>can help save up to 3 lives</small></div>
+    <div class="stat"><b>8 blood groups</b><small>every one is needed</small></div>
+    <div class="stat"><b>Every 2 seconds</b><small>someone in the world needs blood</small></div>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="lead">Three simple steps between a willing donor and a patient in need.</p>
+      <div class="grid3">
+        <div class="card"><div class="num">1</div><h3>Register</h3><p>Donors add their name, blood group, city and phone number to the list.</p></div>
+        <div class="card"><div class="num">2</div><h3>Search</h3><p>Patients or families filter donors by blood group and city to find a match nearby.</p></div>
+        <div class="card"><div class="num">3</div><h3>Connect</h3><p>Call the donor directly, agree on a hospital and time, and donate safely.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compat" class="alt">
+    <div class="wrap">
+      <h2>Who can give to whom</h2>
+      <p class="lead">Red blood cell compatibility between blood groups.</p>
+      <table>
+        <thead><tr><th>Blood group</th><th>Can donate to</th><th>Can receive from</th></tr></thead>
+        <tbody>
+          <tr><td><b>O−</b></td><td><span class="pill">All groups</span></td><td><span class="pill">O−</span></td></tr>
+          <tr><td><b>O+</b></td><td><span class="pill">O+</span><span class="pill">A+</span><span class="pill">B+</span><span class="pill">AB+</span></td><td><span class="pill">O−</span><span class="pill">O+</span></td></tr>
+          <tr><td><b>A−</b></td><td><span class="pill">A−</span><span class="pill">A+</span><span class="pill">AB−</span><span class="pill">AB+</span></td><td><span class="pill">O−</span><span class="pill">A−</span></td></tr>
+          <tr><td><b>A+</b></td><td><span class="pill">A+</span><span class="pill">AB+</span></td><td><span class="pill">O−</span><span class="pill">O+</span><span class="pill">A−</span><span class="pill">A+</span></td></tr>
+          <tr><td><b>B−</b></td><td><span class="pill">B−</span><span class="pill">B+</span><span class="pill">AB−</span><span class="pill">AB+</span></td><td><span class="pill">O−</span><span class="pill">B−</span></td></tr>
+          <tr><td><b>B+</b></td><td><span class="pill">B+</span><span class="pill">AB+</span></td><td><span class="pill">O−</span><span class="pill">O+</span><span class="pill">B−</span><span class="pill">B+</span></td></tr>
+          <tr><td><b>AB−</b></td><td><span class="pill">AB−</span><span class="pill">AB+</span></td><td><span class="pill">O−</span><span class="pill">A−</span><span class="pill">B−</span><span class="pill">AB−</span></td></tr>
+          <tr><td><b>AB+</b></td><td><span class="pill">AB+</span></td><td><span class="pill">All groups</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="donate">
+    <div class="wrap two">
+      <div>
+        <h2>Become a donor</h2>
+        <p class="lead">Add yourself to the LifeLink list. Please register only if you are healthy, at least 18 and ready to be contacted.</p>
+        <form id="donorForm">
+          <div class="row">
+            <div><label for="name">Full name</label><input id="name" required maxlength="60" placeholder="Your name"></div>
+            <div><label for="group">Blood group</label>
+              <select id="group" required>
+                <option value="">Select</option>
+                <option>A+</option><option>A−</option><option>B+</option><option>B−</option>
+                <option>AB+</option><option>AB−</option><option>O+</option><option>O−</option>
+              </select></div>
+          </div>
+          <div class="row">
+            <div><label for="city">City</label><input id="city" required maxlength="40" placeholder="e.g. Karachi"></div>
+            <div><label for="phone">Phone</label><input id="phone" required type="tel" maxlength="20" placeholder="03xx-xxxxxxx"></div>
+          </div>
+          <button class="btn" type="submit">Register as donor</button>
+          <div class="msg ok" id="donorMsg" role="status"></div>
+        </form>
+        <p class="note">Demo version: registrations are saved only in this browser (no server). A shared database can be added later.</p>
+      </div>
+      <div class="card">
+        <h3>Who can donate?</h3>
+        <ul style="margin:10px 0 0 18px;color:var(--muted);font-size:15px">
+          <li>Age 18–65 and in good health</li>
+          <li>Weight at least 50 kg</li>
+          <li>Wait about 3 months between whole blood donations</li>
+          <li>No fever, infection or recent major illness</li>
+          <li>Eat well and drink water before donating</li>
+        </ul>
+        <p class="note">Final eligibility is always decided by the blood bank's medical staff.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="find" class="alt">
+    <div class="wrap">
+      <h2>Find a donor</h2>
+      <p class="lead">Choose the blood group you need. Matching shows donors whose group is compatible.</p>
+      <div class="row" style="max-width:520px;margin-bottom:20px">
+        <div><label for="needGroup">Blood group needed</label>
+          <select id="needGroup">
+            <option value="">All groups</option>
+            <option>A+</option><option>A−</option><option>B+</option><option>B−</option>
+            <option>AB+</option><option>AB−</option><option>O+</option><option>O−</option>
+          </select></div>
+        <div><label for="needCity">City (optional)</label><input id="needCity" placeholder="e.g. Karachi"></div>
+      </div>
+      <div id="results"></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap" style="max-width:760px">
+      <h2>FAQ</h2>
+      <p class="lead">Quick answers before you donate.</p>
+      <details><summary>Does donating blood hurt?</summary><p>Only a brief pinch when the needle goes in. The donation itself takes about 10 minutes.</p></details>
+      <details><summary>How much blood is taken?</summary><p>Usually about 450 ml of whole blood, which your body replaces within weeks.</p></details>
+      <details><summary>How often can I donate?</summary><p>Whole blood can generally be donated every 3 months. Your blood bank will confirm what applies to you.</p></details>
+      <details><summary>Is it safe?</summary><p>Yes. Sterile, single-use equipment is used for every donor.</p></details>
+      <details><summary>Is this an emergency service?</summary><p>No. LifeLink is a community directory. In an emergency, go to the nearest hospital or contact a licensed blood bank right away.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>LifeLink</b><br>Connecting blood donors with people in need.</div>
+    <div>Source on <a href="https://github.com/hassanhashmii748-sys/lifelink-blood-donor">GitHub</a><br>© <span id="yr"></span> LifeLink</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var KEY = "lifelink_donors_v1";
+  var compat = { // recipient group -> compatible donor groups
+    "O−":["O−"], "O+":["O−","O+"],
+    "A−":["O−","A−"], "A+":["O−","O+","A−","A+"],
+    "B−":["O−","B−"], "B+":["O−","O+","B−","B+"],
+    "AB−":["O−","A−","B−","AB−"], "AB+":["O−","O+","A−","A+","B−","B+","AB−","AB+"]
+  };
+  var sample = [
+    {name:"Sample Donor 1",group:"O+",city:"Karachi",phone:"",sample:true},
+    {name:"Sample Donor 2",group:"A+",city:"Lahore",phone:"",sample:true},
+    {name:"Sample Donor 3",group:"B−",city:"Islamabad",phone:"",sample:true}
+  ];
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||[]; }catch(e){ return []; } }
+  function save(list){ try{ localStorage.setItem(KEY, JSON.stringify(list)); }catch(e){} }
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+  function render(){
+    var g = document.getElementById("needGroup").value;
+    var c = document.getElementById("needCity").value.trim().toLowerCase();
+    var all = sample.concat(load());
+    var list = all.filter(function(d){
+      var okG = !g || compat[g].indexOf(d.group) !== -1;
+      var okC = !c || d.city.toLowerCase().indexOf(c) !== -1;
+      return okG && okC;
+    });
+    var box = document.getElementById("results");
+    if(!list.length){ box.innerHTML = '<div class="empty">No donors found yet. Try another city or group, or register as a donor.</div>'; return; }
+    box.innerHTML = list.map(function(d){
+      var call = d.phone ? '<a class="call" href="tel:'+esc(d.phone.replace(/[^\d+]/g,""))+'">Call</a>' : '<span class="call" style="color:var(--muted);border-color:var(--line)">Example</span>';
+      return '<div class="donor"><div class="bg">'+esc(d.group)+'</div><div><b>'+esc(d.name)+'</b><small>'+esc(d.city)+'</small></div>'+call+'</div>';
+    }).join("");
+  }
+
+  document.getElementById("donorForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var d = {
+      name:document.getElementById("name").value.trim(),
+      group:document.getElementById("group").value,
+      city:document.getElementById("city").value.trim(),
+      phone:document.getElementById("phone").value.trim()
+    };
+    if(!d.name||!d.group||!d.city||!d.phone) return;
+    var list = load(); list.push(d); save(list);
+    e.target.reset();
+    document.getElementById("donorMsg").textContent = "Thank you, " + d.name + "! You are now on the donor list.";
+    render();
+  });
+  document.getElementById("needGroup").addEventListener("change", render);
+  document.getElementById("needCity").addEventListener("input", render);
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  render();
+})();
+</script>
+</body>
+</html>
